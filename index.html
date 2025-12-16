@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6.6 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #764ba2;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+            .container {
+                height: auto;
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 6, Lesson 6.6: Accountability When AI Systems Fail (Discussion Day)</div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">Print Standards</button>
+        
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 6.6</strong> is a Discussion Day where students examine what happens when algorithmic systems cause harm. Using the BenefitCheck hypothetical scenario, students take on roles (harmed person, system builder, deployer, frontline worker, policymaker) and map how responsibility is distributed across actors. Through four discussion rounds—position building, cross-role listening, questioning, and synthesis—students discover that each role can construct a coherent defense pointing responsibility elsewhere, creating accountability gaps. The lesson concludes by examining different accountability approaches (strict liability, explainability requirements, human review rights, impact assessments) and their tradeoffs. This lesson emphasizes perspective-taking, collaborative discussion, civic reasoning, and evidence-based argumentation—competencies addressed across multiple state and national standards frameworks.</p>
+            </div>
+            
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses government, speaking and listening, and critical thinking standards through role-based discussion of algorithmic accountability.
+                    </div>
+                    
+                    <h3>English Language Arts - Grade 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.24</div>
+                        <div class="standard-description">Listen actively, ask relevant questions to clarify information, and make pertinent comments.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 3 (Cross-Role Questions) requires students to listen to other roles' perspectives and ask clarifying questions about decision points, alternatives available, and assumptions that guided choices.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.25</div>
+                        <div class="standard-description">Follow and give complex oral instructions to perform specific tasks or answer questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students follow a four-round discussion protocol with distinct tasks in each round: position building, listening and note-taking, cross-examination, and synthesis.</div>
+                    </div>
+                    
+                    <h3>Social Studies - Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.10</div>
+                        <div class="standard-description">Analyze the reasons for and effects of government regulation of the economy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze different accountability approaches (strict liability, explainability requirements, impact assessments) as forms of regulation, examining how each shifts responsibility and creates tradeoffs.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.19</div>
+                        <div class="standard-description">Evaluate a U.S. government policy or court procedure to determine if it meets the criteria of the Bill of Rights for due process and equal protection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The BenefitCheck scenario raises due process questions: families received no explanation, appeals took 8-12 weeks, and no human review was available. Students evaluate whether these procedures protected citizens' rights.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.21</div>
+                        <div class="standard-description">Analyze the role of government and its relationship with its citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how government deployment of algorithmic systems affects the citizen-government relationship, particularly when systems cause harm without clear accountability.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TA.126.33.c.1</div>
+                        <div class="standard-description">Demonstrate professional written, verbal, and electronic communication skills.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students articulate complex perspectives on accountability clearly in role presentations and field journal reflections.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California Common Core State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses speaking/listening, writing, and history-social science analysis standards through collaborative discussion of algorithmic accountability.
+                    </div>
+                    
+                    <h3>Speaking and Listening - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Four-round discussion structure requires students to build positions, listen across roles, question other perspectives, and synthesize insights collaboratively.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 3 explicitly requires students to pose questions that probe other roles' reasoning: "What alternatives were available? What information did you rely on? What assumptions guided your decisions?"</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 4 synthesis requires students to identify where responsibility was clearest, where it became hardest to trace, and what patterns emerged across all five perspectives.</div>
+                    </div>
+                    
+                    <h3>Writing Standards</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal prompts require students to argue where accountability gaps emerged and propose conditions that would strengthen accountability, supported by evidence from the discussion.</div>
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.3.4</div>
+                        <div class="standard-description">Compare the relationship of government and civil liberties.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students examine how government use of algorithmic systems affects civil liberties, including rights to explanation, appeal, and meaningful human review.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses communication, critical thinking, and civics standards through role-based analysis of algorithmic accountability.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.1.3</div>
+                        <div class="standard-description">Write arguments to support claims based on an analysis of a topic or text using valid reasoning, credible evidence from sources, and acknowledging counterclaims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal reflections require students to argue for accountability improvements while acknowledging that each role had legitimate constraints—counterclaims are built into the activity structure.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.2.1</div>
+                        <div class="standard-description">Present information orally, with a logical organization, coherent focus, and credible evidence, while employing effective rhetorical devices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 2 requires each group to present their role's perspective logically, explaining what they controlled, what was outside their control, and how they explain what went wrong.</div>
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.2.8</div>
+                        <div class="standard-description">Explain the impact of the 5th and 14th Amendments on the development of due process rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The BenefitCheck scenario raises due process concerns: automated denials without explanation, inaccessible appeals, and no meaningful human review before life-altering consequences.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.3.4</div>
+                        <div class="standard-description">Analyze the role of citizens in the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how citizens affected by algorithmic decisions can (or cannot) participate in holding institutions accountable, examining barriers like limited visibility and inaccessible appeals.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses speaking/listening, social studies practices, and civic engagement standards through structured role-based discussion.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Four discussion rounds require progressive collaboration: building positions within groups, listening across groups, questioning other roles, and synthesizing as a class.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12W1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal prompts require students to argue where accountability gaps emerged and what conditions would strengthen accountability, using evidence from the scenario and discussion.</div>
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.A2</div>
+                        <div class="standard-description">Identify, describe, and evaluate multiple perspectives on a given historical experience.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The role-play structure requires students to inhabit and articulate five distinct perspectives on the same accountability situation, then evaluate where perspectives aligned and conflicted.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.C5</div>
+                        <div class="standard-description">Develop and present a counter-argument to a position on a public policy issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 3 requires students to question other roles' positions, developing counter-arguments about decision points and alternatives that were available.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses civics, reading/writing, and speaking/listening standards through analysis of accountability in algorithmic systems.
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.1.12.D</div>
+                        <div class="standard-description">Evaluate state and federal court processes in relation to protection of citizen rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students evaluate whether algorithmic decision-making processes protect citizens' rights, examining failures in the BenefitCheck scenario: no explanation, delayed appeals, no human review.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.2.12.C</div>
+                        <div class="standard-description">Evaluate political leadership and public service in a republican form of government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students evaluate how policymakers and agency leaders exercise responsibility when deploying algorithmic systems, examining the gap between policy decisions and accountability for outcomes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.3.12.F</div>
+                        <div class="standard-description">Analyze the role of administrative agencies in state and federal government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The BenefitCheck scenario centers on a state agency's deployment of an automated system, raising questions about agency discretion, oversight, and accountability.</div>
+                    </div>
+                    
+                    <h3>Reading, Writing, Speaking, Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas while expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Four-round discussion structure requires progressive collaboration, active listening, and clear articulation of distinct role perspectives.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses social science inquiry, English language arts, and civic engagement standards through collaborative analysis of accountability.
+                    </div>
+                    
+                    <h3>Social Science Inquiry Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.5.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to support claims, noting evidentiary limitations.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students draw evidence from the scenario, other roles' testimony, and cross-examination to support claims about accountability, noting that each role's evidence is partial and self-interested.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.6.9-12</div>
+                        <div class="standard-description">Construct and evaluate explanations and arguments using multiple sources and perspectives.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students construct explanations from their assigned role, then evaluate all five perspectives during synthesis to understand how accountability gaps emerge from distributed responsibility.</div>
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.CV.1.9-12</div>
+                        <div class="standard-description">Distinguish the rights, roles, and responsibilities of individuals and institutions in the political system.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The five roles represent distinct positions in the political system (citizens, vendors, agencies, workers, policymakers), each with different rights, roles, and responsibilities.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.CV.3.9-12</div>
+                        <div class="standard-description">Evaluate the importance of civil discourse and reasoned debate in a democratic society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The four-round structure models civil discourse: building positions, listening, questioning without accusation, and synthesizing insights across disagreement.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses social studies skills, English language arts, and civic participation standards through role-based accountability analysis.
+                    </div>
+                    
+                    <h3>Social Studies Skills and Methods</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.SM.9-12.4</div>
+                        <div class="standard-description">Communicate social studies information using multiple methods.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students communicate through oral presentations (Round 2), questioning (Round 3), collaborative synthesis (Round 4), and written field journal reflections.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.SM.9-12.5</div>
+                        <div class="standard-description">Develop a claim and cite evidence to support the claim.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal prompts require students to develop claims about accountability gaps and conditions for improvement, citing evidence from the scenario and discussion.</div>
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.11</div>
+                        <div class="standard-description">Analyze how governments protect rights and define responsibilities of citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how government deployment of algorithmic systems affects citizens' rights and examine accountability approaches that might better define responsibilities.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.18</div>
+                        <div class="standard-description">Evaluate how individuals and groups influence public policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students examine how different actors (vendors, agencies, workers, policymakers, affected citizens) influence policy around algorithmic systems and accountability.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses English language arts, civics/government, and information literacy standards through collaborative accountability analysis.
+                    </div>
+                    
+                    <h3>English Language Arts - Writing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12W1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal reflections require students to argue for accountability improvements using evidence from the scenario and discussion while acknowledging the constraints each role faced.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Four-round structure requires students to build positions, present clearly, listen actively, question thoughtfully, and synthesize across perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1d</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 4 synthesis explicitly requires students to identify where perspectives aligned and conflicted, synthesizing insights about where accountability became hardest to trace.</div>
+                    </div>
+                    
+                    <h3>Civics/Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG7</div>
+                        <div class="standard-description">Demonstrate knowledge of civil liberties and civil rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students examine how algorithmic systems can affect civil liberties (due process, equal protection) and what accountability mechanisms might protect citizens' rights.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses English language arts, civic literacy, and critical thinking standards through role-based accountability discussion.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal reflections require argumentative writing about where accountability gaps emerged and what conditions would strengthen accountability.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Four-round discussion structure requires active collaboration, clear role presentations, thoughtful questioning, and collaborative synthesis.</div>
+                    </div>
+                    
+                    <h3>Civic Literacy</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CL.C&G.2.3</div>
+                        <div class="standard-description">Analyze the role of the executive branch in policymaking.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how executive agencies deploy algorithmic systems and examine accountability gaps when agency decisions cause harm.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CL.C&G.4.3</div>
+                        <div class="standard-description">Analyze the rights and responsibilities of citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze citizens' rights when affected by algorithmic decisions (explanation, appeal, human review) and responsibilities of institutions that deploy these systems.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses social studies practices, English language arts, and civic engagement standards through structured accountability discussion.
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P2.3</div>
+                        <div class="standard-description">Know how to find and organize information from a variety of sources; analyze, interpret, and evaluate the information for soundness.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students gather information from the scenario and five role perspectives, analyzing how each role interprets the same events and evaluating whose explanations account for accountability gaps.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P3.1</div>
+                        <div class="standard-description">Clearly state a problem as a question of public policy orally or in written form.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The lesson frames algorithmic accountability as a public policy question: what structures should govern deployment, oversight, and responsibility for algorithmic systems?</div>
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C3.5.3</div>
+                        <div class="standard-description">Analyze the purposes, organization, and operation of American governments.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how government agencies operate when deploying algorithmic systems, examining gaps between policy intent and operational accountability.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C3.6.4</div>
+                        <div class="standard-description">Explain the role of the rule of law in establishing the powers and limitations of government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students examine how rule of law applies to algorithmic decision-making, including accountability approaches that would establish clearer legal responsibilities.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses English, government, and critical thinking standards through role-based analysis of algorithmic accountability.
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">Make planned oral presentations independently and in small groups, with attention to audience and purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 2 requires each group to present their role's perspective clearly, adapting communication to help classmates understand how each stakeholder views the accountability situation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.7</div>
+                        <div class="standard-description">Write in a variety of forms, with an emphasis on persuasion.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal reflections require persuasive writing about accountability gaps and conditions for improvement, using evidence from the scenario and discussion.</div>
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.7</div>
+                        <div class="standard-description">The student will apply social science skills to understand the organization and powers of the national government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how different government actors (agencies, policymakers) exercise power when deploying algorithmic systems and how accountability is distributed across institutional structures.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.5</div>
+                        <div class="standard-description">The student will apply social science skills to understand the federal judiciary.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Accountability approaches like human review rights and strict liability have judicial implications; students examine how courts might address algorithmic harm.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses social studies skills, English language arts, and civic engagement standards through collaborative accountability analysis.
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS1.9-12</div>
+                        <div class="standard-description">Analyze positions and evidence supporting an issue or event.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze five distinct positions on accountability, examining the evidence and reasoning each role uses to explain what went wrong and where responsibility lies.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS3.9-12</div>
+                        <div class="standard-description">Deliberate public issues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The four-round structure models deliberation: building informed positions, listening across perspectives, questioning assumptions, and synthesizing toward shared understanding.</div>
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C1.11-12.1</div>
+                        <div class="standard-description">Analyze how governments balance individual rights with the common good.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how algorithmic systems create tensions between efficiency (common good) and individual rights (due process, explanation, appeal), and how accountability approaches might rebalance these.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C4.11-12.1</div>
+                        <div class="standard-description">Analyze and evaluate ways of influencing national, state, and local governments to establish or preserve individual rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students evaluate different accountability approaches (strict liability, explainability, impact assessments) as ways to influence government and preserve individual rights in algorithmic decision-making.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 emphasizes collaborative discussion, perspective-taking, critical analysis, and evidence-based argumentation through role-based accountability mapping.
+                    </div>
+                    
+                    <h3>English Language Arts - Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Four-round discussion structure requires students to build positions within groups, present across groups, question other perspectives, and synthesize insights collaboratively.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 3 explicitly requires students to pose probing questions: "What alternatives were available? What information did you rely on? What assumptions guided your decisions?"</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Writing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal prompts require students to argue where accountability gaps emerged and what conditions would strengthen accountability, using evidence from the scenario and discussion.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">US.5.2</div>
+                        <div class="standard-description">Analyze the role of the executive branch in formulating and implementing domestic policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how executive agencies implement policy through algorithmic systems, examining accountability gaps when implementation causes harm.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses speaking/listening and writing standards through collaborative role-based discussion of algorithmic accountability.
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Four-round discussion structure requires progressive collaboration: position building, cross-role listening, questioning, and whole-class synthesis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.A</div>
+                        <div class="standard-description">Come to discussions prepared, having read material under study; explicitly draw on that preparation by referring to evidence from texts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students read the BenefitCheck scenario and observed patterns before discussion; all rounds require explicit reference to scenario details.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 3 explicitly requires probing questions about decision points, alternatives, information, and assumptions.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 4 synthesis requires students to identify where responsibility was clearest and hardest to trace, synthesizing insights from all five role perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Round 2 requires clear, logical presentation of each role's perspective on accountability.</div>
+                    </div>
+                    
+                    <h3>Writing Standards</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal prompts require argumentative writing about accountability gaps and conditions for improvement.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.1.B</div>
+                        <div class="standard-description">Develop claims and counterclaims fairly, supplying evidence for each while pointing out strengths and limitations.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The role-play structure inherently develops counterclaim awareness—students hear five different explanations for what went wrong, each with evidence and limitations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses digital citizenship and knowledge construction standards through analysis of accountability in algorithmic systems.
+                    </div>
+                    
+                    <h3>Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2.a</div>
+                        <div class="standard-description">Students cultivate and manage their digital identity and reputation and are aware of the permanence of their actions in the digital world.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The BenefitCheck scenario shows how digital records (data mismatches from permanent databases) have permanent consequences; students examine accountability when digital systems cause harm.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students examine ethical dimensions of deploying algorithmic systems at scale, developing frameworks for evaluating responsible technology use.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2.c</div>
+                        <div class="standard-description">Students demonstrate an understanding of and respect for the rights and obligations of using and sharing intellectual property.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Discussion of accountability approaches examines obligations that should follow from deploying algorithmic systems, including transparency and explainability requirements.</div>
+                    </div>
+                    
+                    <h3>Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.b</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students evaluate five role perspectives on accountability, recognizing that each offers partial, self-interested accounts that must be synthesized for fuller understanding.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.d</div>
+                        <div class="standard-description">Students build knowledge by exploring real-world issues and problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The BenefitCheck scenario represents real-world algorithmic accountability challenges; students build knowledge about how responsibility is distributed and contested.</div>
+                    </div>
+                    
+                    <h3>Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">7.b</div>
+                        <div class="standard-description">Students use collaborative technologies to work with others to examine issues and problems from multiple viewpoints.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The four-round discussion structure models collaborative examination of accountability from five distinct viewpoints.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 addresses impacts of computing standards through analysis of accountability when algorithmic systems cause harm.
+                    </div>
+                    
+                    <h3>Impacts of Computing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students evaluate how algorithmic systems impact individuals (3,000 families denied housing), institutions (agencies, vendors), and society (accountability structures), examining ethical implications of deployment at scale.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students examine what accountability structures would require testing before deployment (impact assessments) and what happens when testing is skipped (pilot waived for budget reasons).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-27</div>
+                        <div class="standard-description">Use tools and methods for collaboration on a project to increase connectivity of people in different cultures and career fields.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The role-play structure requires collaboration across perspectives representing different positions (technical, administrative, affected citizens, policy), modeling cross-sector dialogue.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students evaluate accountability approaches as mechanisms for minimizing harmful effects of algorithmic systems, examining tradeoffs of strict liability, explainability, and impact assessments.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-26</div>
+                        <div class="standard-description">Evaluate the impact of equity, access, and influence on the distribution of computing resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students examine how algorithmic decision-making affects different populations differently, particularly those seeking emergency housing assistance who lack power to influence system design.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.6 strongly aligns with the C3 Framework's emphasis on inquiry, multiple perspectives, evidence evaluation, and civic engagement through role-based accountability analysis.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The lesson's central question—"who is responsible when algorithmic systems cause harm?"—reflects enduring issues of accountability, governance, and justice that span political science, philosophy, and law.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.2.9-12</div>
+                        <div class="standard-description">Explain points of agreement and disagreement among social scientists.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The four accountability approaches (strict liability, explainability, human review, impact assessments) represent points of disagreement among scholars about how to address algorithmic harm.</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Tools and Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.3.9-12</div>
+                        <div class="standard-description">Analyze the impact of constitutionally defined rights on individuals and society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how due process rights apply to algorithmic decision-making, examining impacts on individuals when rights to explanation, appeal, and human review are absent.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.6.9-12</div>
+                        <div class="standard-description">Critique relationships among governments, civil societies, and economic markets.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students critique relationships among government (agency, policymakers), private sector (vendors), and civil society (affected citizens, workers) in algorithmic accountability.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.12.9-12</div>
+                        <div class="standard-description">Analyze how people use and challenge local, state, national, and international laws.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students analyze how different accountability approaches would establish legal frameworks for algorithmic systems and how affected people might challenge decisions under each framework.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.13.9-12</div>
+                        <div class="standard-description">Evaluate public policies in terms of intended and unintended outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students evaluate algorithmic deployment as public policy, examining unintended outcomes (3,000 incorrect denials) that resulted from intended policy goals (efficiency, cost reduction).</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources while using the origin, structure, and context to guide the selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students gather information from the scenario and five role perspectives, recognizing that each source's "origin" (stakeholder position) shapes its interpretation of events.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to support claims, noting the strengths and limitations of the evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students note that each role's evidence is partial and self-interested; the synthesis requires integrating insights while recognizing limitations of each perspective.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Field journal prompts require students to construct arguments about accountability gaps and conditions for improvement, drawing evidence from multiple role perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students apply civic (accountability, governance), ethical (responsibility, harm), and technical (system design, deployment) lenses to understand algorithmic accountability challenges.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> Students assess four accountability approaches (strict liability, explainability, human review, impact assessments) as options for collective action addressing algorithmic harm.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.8.9-12</div>
+                        <div class="standard-description">Apply a range of deliberative and democratic procedures to make decisions and take action.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.6 Alignment:</strong> The four-round discussion structure models deliberative procedures: building informed positions, listening across difference, probing reasoning, and synthesizing toward shared understanding.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
